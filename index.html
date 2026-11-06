@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViralForge ⚡ صانع المحتوى الفيروسي</title>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff3366;
+            --primary-hover: #e02656;
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --text-main: #1c1e21;
+            --text-muted: #65676b;
+            --border: #e4e6eb;
+            --tiktok: #000000;
+            --instagram: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            --youtube: #ff0000;
+            --facebook: #1877f2;
+            --radius: 14px;
+            --shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* شريط علوي */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .logo i {
+            color: #f59e0b;
+            font-size: 1.6rem;
+        }
+
+        .lang-switcher select {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1200px;
+            width: 95%;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            flex: 1;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #334155;
+        }
+
+        /* اختيار المنصة */
+        .platform-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .platform-btn {
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 6px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .platform-btn i {
+            font-size: 1.4rem;
+        }
+
+        .platform-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .platform-btn[data-platform="tiktok"].active {
+            border-color: #000;
+            background: #000;
+            color: #fff;
+        }
+
+        .platform-btn[data-platform="instagram"].active {
+            border-color: #dc2743;
+            background: #fdf2f4;
+            color: #dc2743;
+        }
+
+        .platform-btn[data-platform="youtube"].active {
+            border-color: #ff0000;
+            background: #fff1f2;
+            color: #ff0000;
+        }
+
+        .platform-btn[data-platform="facebook"].active {
+            border-color: #1877f2;
+            background: #eff6ff;
+            color: #1877f2;
+        }
+
+        /* مدخلات المحتوى */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            font-size: 0.95rem;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        /* أزرار العمليات */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            grid-column: span 2;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* منطقة المعاينة الافتراضية (Mockup) */
+        .preview-box {
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 18px;
+            min-height: 380px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .mockup-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .user-meta {
+            line-height: 1.3;
+        }
+
+        .user-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .post-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .mockup-content {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            flex-grow: 1;
+            color: #0f172a;
+        }
+
+        .mockup-content:empty::before {
+            content: attr(data-placeholder);
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        .extra-box {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            border: 1px solid #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .extra-box strong {
+            color: #2563eb;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 15px;
+            inset-inline-end: 15px;
+            background: white;
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .copy-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #0f172a;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-bolt"></i>
+            <span data-i18n="app_title">ViralForge</span>
+        </div>
+        <div class="lang-switcher">
+            <select id="langSelect" onchange="changeLanguage(this.value)">
+                <option value="ar">العربية 🇩🇿 🇸🇦</option>
+                <option value="en">English 🇬🇧 🇺🇸</option>
+                <option value="fr">Français 🇫🇷</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- قسم التحكم والإدخال -->
+        <section class="card">
+            <h2 data-i18n="select_platform_label"><i class="fa-solid fa-layer-group"></i> المنصة المستهدفة</h2>
+            
+            <div class="platform-selector">
+                <button class="platform-btn active" data-platform="tiktok" onclick="setPlatform('tiktok')">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <span>TikTok</span>
+                </button>
+                <button class="platform-btn" data-platform="instagram" onclick="setPlatform('instagram')">
+                    <i class="fa-brands fa-instagram" style="color: #dc2743;"></i>
+                    <span>Instagram</span>
+                </button>
+                <button class="platform-btn" data-platform="youtube" onclick="setPlatform('youtube')">
+                    <i class="fa-brands fa-youtube" style="color: #ff0000;"></i>
+                    <span>YouTube</span>
+                </button>
+                <button class="platform-btn" data-platform="facebook" onclick="setPlatform('facebook')">
+                    <i class="fa-brands fa-facebook" style="color: #1877f2;"></i>
+                    <span>Facebook</span>
+                </button>
+            </div>
+
+            <div class="form-group">
+                <label for="topicInput" data-i18n="input_label">اكتب فكرة الفيديو أو المنشور:</label>
+                <textarea id="topicInput" placeholder="مثال: طريقة عمل عصير طبيعي منعش في الصيف..."></textarea>
+            </div>
+
+            <div class="actions-grid">
+                <button class="btn btn-primary" onclick="generateViral('full')">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span data-i18n="btn_viral_script">تحويل إلى محتوى فيروسي متكامل</span>
+                </button>
+                <button class="btn btn-secondary" onclick="generateViral('title')">
+                    <i class="fa-solid fa-heading"></i>
+                    <span data-i18n="btn_catchy_title">عنوان جذاب / خطاف</span>
+                </button>
+                <button class="btn btn-secondary" onclick="generateViral('hashtags')">
+                    <i class="fa-solid fa-hashtag"></i>
+                    <span data-i18n="btn_hashtags">توليد الهاشتاجات</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- قسم المعاينة للمنصة -->
+        <section class="card">
+            <h2>
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <span data-i18n="preview_title">معاينة المنصة الافتراضية</span>
+            </h2>
+
+            <div class="preview-box">
+                <button class="copy-btn" onclick="copyContent()">
+                    <i class="fa-regular fa-copy"></i>
+                    <span data-i18n="copy_btn">نسخ</span>
+                </button>
+
+                <div class="mockup-header">
+                    <div class="avatar" id="mockAvatar">VF</div>
+                    <div class="user-meta">
+                        <div class="user-name" id="mockUsername">@ViralCreator</div>
+                        <div class="post-time" id="mockPlatformName">TikTok Video</div>
+                    </div>
+                </div>
+
+                <div class="mockup-content" id="previewText" data-placeholder="النتيجة ستظهر هنا بمجرد الضغط على زر التوليد..."></div>
+
+                <!-- نصائح وقت النشر والمصغرة -->
+                <div class="extra-box" id="extraTips" style="display: none;">
+                    <div id="tipTime"></div>
+                    <div id="tipThumbnail"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast">تم النسخ بنجاح! 🚀</div>
+
+    <script>
+        /* ============================
+           1. بيانات اللغات (i18n)
+        ============================ */
+        const translations = {
+            ar: {
+                app_title: "ViralForge ⚡ محتوى سريع",
+                select_platform_label: "المنصة المستهدفة",
+                input_label: "اكتب موضوعك أو فكرتك الأساسية:",
+                placeholder_input: "مثال: طريقة عمل عصير طبيعي منعش في الصيف...",
+                btn_viral_script: "تحويل إلى محتوى فيروسي متكامل",
+                btn_catchy_title: "عنوان جذاب / خطاف",
+                btn_hashtags: "توليد الهاشتاجات",
+                preview_title: "المعاينة الافتراضية للجمهور",
+                copy_btn: "نسخ",
+                copied_msg: "تم النسخ بنجاح إلى الحافظة! 🚀",
+                empty_input_alert: "يرجى كتابة فكرة أو عنوان أولاً!",
+                placeholder_preview: "النتيجة ستظهر هنا بمجرد النقر على زر التوليد...",
+                tip_time_label: "⏰ أفضل توقيت للنشر المقترح:",
+                tip_thumb_label: "🎨 فكرة الصورة المصغرة / الخطاف البصري:"
+            },
+            en: {
+                app_title: "ViralForge ⚡ Quick Viral",
+                select_platform_label: "Target Platform",
+                input_label: "Enter your core topic or idea:",
+                placeholder_input: "E.g., How to make a fresh summer smoothie in seconds...",
+                btn_viral_script: "Generate Full Viral Content",
+                btn_catchy_title: "Catchy Hook / Title",
+                btn_hashtags: "Generate Hashtags",
+                preview_title: "Platform Live Mockup",
+                copy_btn: "Copy",
+                copied_msg: "Copied to clipboard! 🚀",
+                empty_input_alert: "Please enter an idea or topic first!",
+                placeholder_preview: "Generated viral content will appear here...",
+                tip_time_label: "⏰ Recommended Post Time:",
+                tip_thumb_label: "🎨 Thumbnail / Visual Hook Idea:"
+            },
+            fr: {
+                app_title: "ViralForge ⚡ Contenu Viral",
+                select_platform_label: "Plateforme Ciblée",
+                input_label: "Entrez votre sujet ou idée clé :",
+                placeholder_input: "Ex: Comment faire un smoothie rafraîchissant en 10 secondes...",
+                btn_viral_script: "Générer du Contenu Viral Complet",
+                btn_catchy_title: "Titre Accrocheur / Hook",
+                btn_hashtags: "Générer les Hashtags",
+                preview_title: "Aperçu de la Plateforme",
+                copy_btn: "Copier",
+                copied_msg: "Copié dans le presse-papier ! 🚀",
+                empty_input_alert: "Veuillez entrer une idée d'abord !",
+                placeholder_preview: "Le résultat généré s'affichera ici...",
+                tip_time_label: "⏰ Meilleure heure de publication :",
+                tip_thumb_label: "🎨 Idée de Miniature / Accroche Visuelle :"
+            }
+        };
+
+        /* ============================
+           2. قوالب التوليد الفيروسي
+        ============================ */
+        const viralData = {
+            ar: {
+                hooks: {
+                    tiktok: [
+                        "🚨 توقف فوراً! السر اللي مخبينه عن {input} 😱",
+                        "📍 لو جربت {input} دي مرة واحدة، مستحيل ترجع للطريقة القديمة! 🔥",
+                        "🤫 90% من الناس بيعملوا {input} غلط! إليك الطريقة الصحيحة:"
+                    ],
+                    instagram: [
+                        "✨ الحيلة التي غيّرت كل شيء بخصوص {input} 👇 احفظ المنشور للمستقبل!",
+                        "💡 3 أسرار لا يخبرك بها أحد عن {input}. انتبه للسر الثاني!",
+                        "🔥 كيف تبدأ {input} باحترافية وتوفر نصف وقتك؟ تفاصيل بالأسفل ⤵️"
+                    ],
+                    youtube: [
+                        "شاهد قبل الحذف: الدليل الشامل لـ {input} في {year}! 🤯",
+                        "جربت {input} لمدة 30 يوم والنتيجة صدمتني! لا تكرر غلطتي",
+                        "أسهل وأسرع طريقة لإتقان {input} من الصفر (شرح خطوة بخطوة)"
+                    ],
+                    facebook: [
+                        "هل تساءلت يوماً لماذا يفشل معظمنا في {input}؟ 🧐 شاركنا رأيك في التعليقات!",
+                        "قصة قصيرة تعلمت منها أهم درس عن {input}... قراءة مفيدة 👇",
+                        "نقاش اليوم: هل تعتقد أن {input} يستحق كل هذه الضجة؟ ما رأيك؟"
+                    ]
+                },
+                bodies: {
+                    tiktok: "الصوت الرائج المقترح: [Trending Sound: Phonk / Lo-Fi Beats]\n\nالخطوة 1: ابدأ بالخطاف فوراً بأول 2 ثانية.\nالخطوة 2: اظهر النتيجة النهائية قبل الشرح.\nالخطوة 3: ادعُ المتابعين لكتابة رأيهم بالتعليقات!",
+                    instagram: "الجميع يبحث عن الحل السريع، لكن السر الحقيقي يكمن في البساطة.\n\n✔️ خطوة 1: التركيز على الجودة.\n✔️ خطوة 2: الاستمرارية اليومية.\n\n💬 اكتب كلمة 'تم' في التعليقات وسأرسل لك الدليل الكامل في الخاص!",
+                    youtube: "في هذا الفيديو المفصل، نستعرض أسرار {input} وطريقة تطبيقها بأسهل شكل ممكن.\n\n⏳ الفصول:\n00:00 - المقدمة والخطاف\n01:15 - المشكلة الشائعة\n03:40 - الحل السحري\n06:20 - الخاتمة ونصيحة ذهبية\n\n🔔 اشترك بالقناة وفعل الجرس ليصلك كل جديد!",
+                    facebook: "الكثير يطلب مني التحدث عن هذا الموضوع، لذا قررت أن أشارككم تجربتي الكاملة بدون مجاملات.\n\nمن خلال تجربتي الشخصية، اكتشفت أن الأمور أسهل بكثير مما نتوقع إذا التزمنا بالقواعد الأساسية.\n\n👇 ما رأيك بالموضوع؟ وهل مررت بهذه التجربة من قبل؟"
+                },
+                hashtags: {
+                    tiktok: ["#fyp", "#viral", "#تريند", "#explore", "#اكسبلور", "#foryoupage"],
+                    instagram: ["#instadaily", "#explorepage", "#تطوير", "#نصائح", "#ابداع", "#reelsviral"],
+                    youtube: ["#Shorts", "#يوتيوب", "#شروحات", "#تريند_اليوم", "#فيديو"],
+                    facebook: ["#شارك_الفائدة", "#منشور_اليوم", "#نقاش", "#تجارب", "#اكسبلور"]
+                },
+                tips: {
+                    tiktok: { time: "6:00 م - 9:00 م (وقت الذروة للمساء)", thumb: "زووم سريع على تعبيرات الوجه المتفاجئة مع نص أصفر عريض." },
+                    instagram: { time: "12:00 م أو 7:00 م", thumb: "غلاف بنمط Minimalist، تباين عالي وإيموجي ذو دلالة واضحة." },
+                    youtube: { time: "3:00 م - 5:00 م (قبل المساء بساعتين)", thumb: "وجه مفتوح العينين + عنصر غامض عليه دائرة حمراء أو سهم." },
+                    facebook: { time: "1:00 م - 4:00 م في أيام العمل", thumb: "صورة واقعية عالية الوضوح بدون نصوص كثيرة." }
+                }
+            },
+            en: {
+                hooks: {
+                    tiktok: [
+                        "🚨 Stop scrolling! The hidden secret about {input} nobody tells you 😱",
+                        "📍 If you try this {input} trick once, you’ll never go back! 🔥",
+                        "🤫 90% of people do {input} completely wrong! Here is the fix:"
+                    ],
+                    instagram: [
+                        "✨ The one game changer for {input} 👇 Save this for later!",
+                        "💡 3 untold truths about {input}. Number 2 is crucial!",
+                        "🔥 How to crush {input} in half the time? Breakdown below ⤵️"
+                    ],
+                    youtube: [
+                        "Watch Before It Gets Taken Down: The Ultimate {input} Blueprint ({year})! 🤯",
+                        "I Tried {input} for 30 Days and This Happened... Don't make my mistakes!",
+                        "The Easiest & Fastest Way to Master {input} (Step-by-step)"
+                    ],
+                    facebook: [
+                        "Ever wondered why most people struggle with {input}? Let's talk below! 🧐",
+                        "A quick story about what {input} taught me about success... 👇",
+                        "Hot take of the day: Is {input} actually worth the hype? What do you think?"
+                    ]
+                },
+                bodies: {
+                    tiktok: "Recommended Trending Audio: [Fast beat / Viral sound]\n\n• First 2s: Instant visual hook\n• Middle: Value delivery with zero fluff\n• End: Drop a question to ignite the comment section!",
+                    instagram: "Most people search for hacks, but mastery is about consistency.\n\n✔️ Rule 1: Master the basics.\n✔️ Rule 2: Keep it simple.\n\n💬 Drop a 'YES' below if you want my personal checklist sent to your DMs!",
+                    youtube: "In this comprehensive guide, we unpack {input} and explain how you can implement it today.\n\n⏳ Timestamps:\n00:00 - The Hook\n01:20 - The Big Myth\n04:10 - Step-by-Step Breakdown\n07:30 - Final Takeaway\n\n🔔 Don't forget to Like & Subscribe for more value!",
+                    facebook: "So many people asked me for advice on this, so here is the unfiltered reality.\n\nConsistency and focus beat talent every single time.\n\n👇 Drop your thoughts below — I’m replying to everyone today!"
+                },
+                hashtags: {
+                    tiktok: ["#fyp", "#foryou", "#viral", "#trend", "#growth", "#tiktokhacks"],
+                    instagram: ["#reels", "#explorepage", "#creator", "#contentstrategy", "#dailyvibes", "#instatips"],
+                    youtube: ["#Shorts", "#viralvideo", "#trending", "#youtubetips", "#tutorial"],
+                    facebook: ["#community", "#trendingtopic", "#discussion", "#inspiration", "#dailypost"]
+                },
+                tips: {
+                    tiktok: { time: "7:00 PM – 10:00 PM", thumb: "Shocked face close-up + bold white/yellow subtitles." },
+                    instagram: { time: "11:00 AM & 6:00 PM", thumb: "Clean aesthetics, high-contrast portrait + minimal punchy headline." },
+                    youtube: { time: "2:00 PM – 4:00 PM EST", thumb: "Extreme emotion thumbnail + bright red arrows/circles." },
+                    facebook: { time: "1:00 PM – 3:00 PM", thumb: "Authentic real-life snapshot rather than a stock image." }
+                }
+            },
+            fr: {
+                hooks: {
+                    tiktok: [
+                        "🚨 Arrête de scroller ! Le secret sur {input} que personne ne t'a dit 😱",
+                        "📍 Si tu testes cette astuce sur {input}, tu ne feras plus jamais autrement ! 🔥",
+                        "🤫 90% des gens font ça faux avec {input} ! Voici la vraie méthode :"
+                    ],
+                    instagram: [
+                        "✨ L'astuce qui change tout pour {input} 👇 Enregistre ce post !",
+                        "💡 3 secrets méconnus sur {input}. Le 2ème va te surprendre !",
+                        "🔥 Comment réussir {input} en 2 fois moins de temps ? Détails ci-dessous ⤵️"
+                    ],
+                    youtube: [
+                        "À voir absolument : Le guide ultime pour {input} en {year} ! 🤯",
+                        "J'ai testé {input} pendant 30 jours et voici le résultat choquant !",
+                        "La méthode la plus rapide pour maîtriser {input} (Étape par étape)"
+                    ],
+                    facebook: [
+                        "Vous êtes-vous déjà demandé pourquoi tant de gens échouent avec {input} ? 🧐",
+                        "Une courte histoire sur ce que {input} m'a appris aujourd'hui... 👇",
+                        "Débat du jour : {input} en vaut-il vraiment la peine ? Donnez votre avis !"
+                    ]
+                },
+                bodies: {
+                    tiktok: "Son tendance suggéré : [Pop Trending Beat]\n\n• 2 premières secondes : Accroche immédiate sans intro.\n• Milieu : 3 conseils rapides et concis.\n• Fin : Appel à l'action pour commenter !",
+                    instagram: "Tout le monde cherche des raccourcis, mais le vrai secret est la régularité.\n\n✔️ Point 1 : La clarté avant tout.\n✔️ Point 2 : L'action quotidienne.\n\n💬 Commente 'GO' et je t'envoie la méthode complète en message privé !",
+                    youtube: "Dans cette vidéo, découvrez les secrets de {input} et comment l'appliquer facilement dès aujourd'hui.\n\n⏳ Chapitres :\n00:00 - Introduction & Hook\n01:30 - L'erreur classique\n04:00 - La solution étape par étape\n07:15 - Conclusion\n\n🔔 Abonne-toi pour ne rien manquer !",
+                    facebook: "Beaucoup m'ont demandé mon retour d'expérience à ce sujet, voici donc mes réflexions sincères.\n\n👇 Et vous, qu'en pensez-vous ? Discutons-en dans les commentaires !"
+                },
+                hashtags: {
+                    tiktok: ["#pourtoi", "#fyp", "#viralfrance", "#astuce", "#tendance", "#createur"],
+                    instagram: ["#conseils", "#reelsfrance", "#motivation", "#developpement", "#explore", "#partage"],
+                    youtube: ["#Shorts", "#tuto", "#astuces", "#france", "#video"],
+                    facebook: ["#debat", "#partage", "#inspiration", "#communaute", "#quotidien"]
+                },
+                tips: {
+                    tiktok: { time: "18h00 - 21h30", thumb: "Gros plan expressif avec texte bicolore très lisible." },
+                    instagram: { time: "12h30 ou 19h00", thumb: "Image soignée à fort contraste avec une question percutante." },
+                    youtube: { time: "16h00 - 18h00", thumb: "Visage expressif + flèche pointant vers un détail mystère." },
+                    facebook: { time: "13h00 - 15h00", thumb: "Photo authentique et naturelle sans excès de filtres." }
+                }
+            }
+        };
+
+        /* ============================
+           3. إدارة الحالة (State)
+        ============================ */
+        let currentLang = localStorage.getItem('viralforge_lang') || 'ar';
+        let currentPlatform = 'tiktok';
+
+        function initApp() {
+            document.getElementById('langSelect').value = currentLang;
+            changeLanguage(currentLang, false);
+            setPlatform(currentPlatform);
+        }
+
+        /* ============================
+           4. نظام تعدد اللغات (i18n)
+        ============================ */
+        function changeLanguage(lang, save = true) {
+            currentLang = lang;
+            if (save) localStorage.setItem('viralforge_lang', lang);
+
+            // اتجاه الصفحة
+            if (lang === 'ar') {
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', 'ar');
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.documentElement.setAttribute('lang', lang);
+            }
+
+            // تحديث النصوص
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // تحديث placeholder المدخلات
+            document.getElementById('topicInput').placeholder = translations[lang].placeholder_input;
+            document.getElementById('previewText').setAttribute('data-placeholder', translations[lang].placeholder_preview);
+        }
+
+        /* ============================
+           5. تبديل المنصة وتحديث الهوية
+        ============================ */
+        function setPlatform(platform) {
+            currentPlatform = platform;
+            document.querySelectorAll('.platform-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-platform') === platform);
+            });
+
+            const mockPlatformName = document.getElementById('mockPlatformName');
+            const mockAvatar = document.getElementById('mockAvatar');
+
+            const platformNames = {
+                tiktok: 'TikTok Video',
+                instagram: 'Instagram Reel / Post',
+                youtube: 'YouTube Video & Shorts',
+                facebook: 'Facebook Feed Post'
+            };
+
+            mockPlatformName.textContent = platformNames[platform];
+            mockAvatar.textContent = platform.substring(0, 2).toUpperCase();
+        }
+
+        /* ============================
+           6. خوارزمية التوليد الفيروسي
+        ============================ */
+        function getRandomItem(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function generateViral(mode) {
+            const rawTopic = document.getElementById('topicInput').value.trim();
+            const fallbackTopics = {
+                ar: "صناعة المحتوى الفيروسي",
+                en: "viral content creation",
+                fr: "la création de contenu viral"
+            };
+
+            const topic = rawTopic || fallbackTopics[currentLang];
+            const data = viralData[currentLang];
+            const year = new Date().getFullYear();
+
+            // اختيار خطاف عشوائي واستبدال المتغيرات
+            let rawHook = getRandomItem(data.hooks[currentPlatform]);
+            let hook = rawHook.replace('{input}', topic).replace('{year}', year);
+
+            // توليد الهاشتاجات المخصصة
+            let cleanTopicTag = '#' + topic.replace(/[^\p{L}\p{N}]+/gu, '_').replace(/^_+|_+$/g, '');
+            let hashtagsArray = [...data.hashtags[currentPlatform]];
+            if (cleanTopicTag.length > 2) hashtagsArray.unshift(cleanTopicTag);
+            let hashtags = hashtagsArray.join(' ');
+
+            let finalOutput = '';
+
+            if (mode === 'title') {
+                finalOutput = `🎯 ${hook}`;
+            } else if (mode === 'hashtags') {
+                finalOutput = hashtags;
+            } else { // mode === 'full'
+                let body = data.bodies[currentPlatform].replace('{input}', topic).replace('{year}', year);
+                finalOutput = `${hook}\n\n${body}\n\n${hashtags}`;
+            }
+
+            // عرض النتيجة
+            document.getElementById('previewText').textContent = finalOutput;
+
+            // عرض النصائح التكتيكية (وقت النشر + الصورة المصغرة)
+            const tipObj = data.tips[currentPlatform];
+            const extraBox = document.getElementById('extraTips');
+            const tipTime = document.getElementById('tipTime');
+            const tipThumb = document.getElementById('tipThumbnail');
+
+            tipTime.innerHTML = `<strong>${translations[currentLang].tip_time_label}</strong> ${tipObj.time}`;
+            tipThumb.innerHTML = `<strong>${translations[currentLang].tip_thumb_label}</strong> ${tipObj.thumb}`;
+            extraBox.style.display = 'block';
+        }
+
+        /* ============================
+           7. ميزة النسخ للحافظة
+        ============================ */
+        function copyContent() {
+            const content = document.getElementById('previewText').textContent;
+            if (!content) return;
+
+            navigator.clipboard.writeText(content).then(() => {
+                const toast = document.getElementById('toast');
+                toast.textContent = translations[currentLang].copied_msg;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2300);
+            });
+        }
+
+        // تشغيل التطبيق عند التحميل
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
